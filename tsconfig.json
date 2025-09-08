@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "declaration": true,
+    "outDir": "dist",
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+   },
+  // Compile *any* src/ folder that lives anywhere in the repo
+  "include": ["**/src/**/*.ts"],
+  // Exclude the output dir so we never compile generated JS
+  "exclude": ["dist"]
+}

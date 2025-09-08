@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Math & User Demo</title>
+    <script type="module">
+        // Import the compiled libraries
+        import { UserCard } from './components/user-card.js';
+        import { StudentList } from './components/students-list.js';
+        import { users } from './components/data.js';
+
+        //after we import our users array as a module, we need to attach it to the
+        //window so that we can access in the regular JS script below
+        window.users = users;
+
+        customElements.define("user-card", UserCard);
+        customElements.define("student-list", StudentList);
+    </script>
+    <script>
+        window.onload = function() {
+            /*
+            const userEl = document.getElementById("user");
+            userEl.setAttribute("user", JSON.stringify(users[3]));
+            */
+            const studentsEl = document.querySelector(".student-list");
+            studentsEl.setAttribute("list", JSON.stringify(users));
+        }
+    </script>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        .content {
+            padding: 1em;
+        }
+        marquee {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+    </head>
+    <body>
+        <!--Never, under any circumstances, use the <marquee> tag!-->
+        <h1><marquee>Math & User Demo</marquee></h1>
+        <div class="content">
+            <section>
+                <h2 >Single User Card</h2>
+                <user-card id="user" user='{ "name": "Example User", "id": "123", "email": "user@example.com", "gpa": 4.0, "major": "cats" }'>
+                    <div>
+                        <p>Extra data can go here!</p>
+                        <p><pre>&lt;slot&gt;&lt;/slot></pre></p>
+                        <p>we can pass in a user object with the JSON string version </p>
+                    </div>
+                </user-card>
+            </section>
+            <section>
+                A student list is made up of a list of:
+                <pre>&lt;user-card&gt;&lt;/user-card&gt;</pre>
+
+            </section>
+            <section>
+                <h2 >Student List</h2>
+                <student-list class="student-list"></student-list>
+            </section>
+        </div>
+    </body>
+</html>
