@@ -1,0 +1,6 @@
+In the first screenshot I created a user5 which has no type.  I added it to my GenericUserList and was shocked to discover that it worked.
+After a quick Google search I discovered that as long as the class is typed properly, TypeScript won't complain.
+I have to admit this is an intresting feature and will keep it in mind in future labs.
+
+In the second screenshot I commented out id from user5.  This created a type error which I expected.  This is because IUser requires
+an id.

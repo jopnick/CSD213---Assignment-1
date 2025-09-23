@@ -30,11 +30,11 @@
         ? html`
             <div class="card">
                 <div class="header">
-                    <h3><!-- this.user.name should go here!--></h3>
+                    <h3> ${this.user.name}</h3>
                 </div>
                 <div class="body">
-                    <p>ID: <!-- user Id goes here should go here!--></p>
-                    <p class="label">Email: <!-- user email should go here!--></p>
+                    <p>ID: ${this.user.id}</p>
+                    <p class="label">Email: ${this.user.email}</p>
                     <slot></slot>
                 </div>
             </div>

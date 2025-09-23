@@ -21,9 +21,18 @@ export class StudentList extends LitElement {
         return html`
             <div>
                 <div>
-                    <!-- Create a user-card for each user in the this.students list here! -->
-                    <!-- Bonus points if you can figure out how to add each users GPA and Major -->
+                    ${students.map(student => html` 
+                        <user-card .user=${{
+                          name: student.name,
+                          id: student.id,
+                          email: student.email
+                        }}>
+                            <p>Major: ${student.major}</p>
+                            <p>GPA: ${student.gpa}</p>
+                        </user-card> 
+                    `)}
                 </div>
+
                 <div >
                     <p>Average GPA: ${avg.toFixed(2)}</p>
                     <p>Median GPA: ${med.toFixed(2)}</p>

@@ -1,0 +1,1 @@
+Basically when I changed 6 to "6" (with quotations) I got a type error because it expected a type of a number array but I put a string inside of it
