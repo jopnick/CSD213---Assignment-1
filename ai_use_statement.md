@@ -1,0 +1,2 @@
+AI was used, mainly to ask questions but was not used in a way that completed my lab. Only for certain parts, like the index.ts math stuff and the student list stuff was AI used. However I did make modifications and ensured to use AI responsibly.
+You may find my convo here: https://chatgpt.com/share/68d21704-af94-8007-a1a6-90c2fcb9b17b
