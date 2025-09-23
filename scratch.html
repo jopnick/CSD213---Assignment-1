@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <script type="module">
+            import { users } from './components/data.js';
+            import { UserCard } from './components/user-card.js';
+            window.users = users;
+        </script>
+        <script>
+            var ohNo = "bad";
+            const count = 42;
+            let counter = 0;
+            const words = "this is a string and number" + count;
+            const word2 = 'this is also a string';
+            const word3 = `this is yet another string ${count}`;
+            const arrayofNumbers = [1, 2, 3, 4, 5, 6];
+            const thus = [];
+            thus.push(12);
+            // the map function creates a new array
+            const output3 = arrayofNumbers.map((a) => sum(a, a));
+            function sum(a, b) {
+                return a + b;
+            };
+            const sum2 = (a, b) => {
+                return a + b;
+            };
+            const square2 = a => a*a;
+            const square = x => {
+                return x * x;
+            };
+            const squareResult = () => {
+                const inputEl = document.getElementById("numInput");
+                const resultEl = document.getElementById("result");
+                const num = Number(inputEl.value);
+                resultEl.textContent = `Square: ${square(num)}`; 
+            };
+            let clicks = 0;
+            function clickTheClick() {
+                const clickyElement = document.querySelector(".clicks");
+                clickyElement.innerHTML = `Clicks: ${++clicks}`;
+            };
+            function getFaceFunc() {
+                return this.face;
+            };
+            class Info {
+                constructor(a, b) {
+                    this.face = a
+                    this.stuff = b
+                };
+                getFace() {
+                    return this.face;
+                };
+                getFaceFunc = getFaceFunc
+            };
+            // event, calls after the page loads
+            window.onload = function () {
+                const info = new Info("Brent", 67);
+                const computedValues = [];
+                for(let i = 0; i < arrayofNumbers.length; i++) {
+                    const current = arrayofNumbers[i];
+                    computedValues.push(square(current));
+                }
+                for(let i = 0; i < 12; i++) {
+                    var currentValue = i;
+                };
+                const output =sum(12, 42);
+                console.log(output, currentValue);
+                alert("You won a prize!");
+                var element = document.querySelectorAll(".cats");
+                for ( const current of element ) {
+                    console.log(JSON.stringify(current));
+                };
+                element.forEach(function(el) {
+                    el.style.color = "green";
+                    el.style.fontSize = "20px";
+                    el.style.fontWeight = "bold";
+                });
+                const orderedList = document.querySelector("#main-list");
+                const mappedValues = arrayofNumbers.map((currentItem, index) => {
+                   return `<li>Squared Value: ${ square(currentItem) } at index ${index}</li>`
+                });
+                orderedList.innerHTML = mappedValues.join("\n\r");
+                const userList = document.querySelector("#user-list");
+                const userValues = window.users.map((currentUser, email) => {
+                    return `
+                    <li>
+                        <strong>Username: ${ currentUser.name }</strong>
+                        <p>Email: ${ currentUser.email }</p>
+                        <p>GPA: ${ currentUser?.gpa || currentUser?.courseInfo?.gpa }</p>
+                    </li>
+                    `
+                });
+                userList.innerHTML = userValues.join("\n\r");
+            };
+            const output2 = arrayofNumbers.forEach(square);
+            console.log(output2);
+            function annoy() {
+                alert('WHY DID YOU CLICK THIS!!!!  Your IP has now been logged.');
+            };
+        </script>
+    </head>
+    <body>
+        <div id="content">
+            <p class="square">Enter a number to square</p>
+            <input type="number" id="numInput">
+            <button onClick="squareResult()">Square it</button>
+            <p id="result"></p>
+            <p class="clicks">No Clicks Yet</p>
+            <button onclick="clickTheClick()">Click me</button>
+            <ol id="main-list"></ol>
+            <ol id="user-list"></ol>
+            <ol class="content">
+                <li class="cats">Cat</li>
+                <li class="cats">Cat</li>
+                <li class="cats dog">Cat but also a dog</li>
+                <li class="cats">Cat</li>
+                <li class="cats">Cat</li>
+                <li class="cats">Cat</li>
+                <li class="cats">Cat</li>
+                <li class="cats">Cat</li>
+            </ol>
+            <button onclick="annoy()">Click me for a prize</button>
+        </div>
+        <img src="https://preview.redd.it/where-did-he-exist-and-what-did-he-even-do-all-day-as-femto-v0-8oaoo3fhl82d1.jpeg?width=640&crop=smart&auto=webp&s=40ae0ef1a24139bd6e739e2e17081143ddd9a894" alt="Griffith" width="300" height="200" style="margin-top: 3rem;">
+    </body>
+</html>
+
+<!--
+Notes:
+
+Document Object Model:
+
+DOM Node:
+
+parentNode
+childNodes 
+children 
+firstChild
+lastChild
+previousElementSibling
+nextElementSibling
+
+innerHTML is dangerous because it is vulnerable to cross site scripting
+
+const are constant, use it when you can
+
+let is better than var for for loops
+
+var is more of a legacy thing
+
+Primitive types:
+
+String
+Number
+BigInt
+Boolean
+Undefined
+Symbol 
+Null
+
+arrow functions (in-line functions) are like lambda's
+
+In js when you define a function with the word function it gets hoisted.
+Arrow functions don't exist in the code until it is defined.
+Var is also hoisted when used in js.
+
+== asks if they are interperted as the same value (5 == "5" is true)
+=== asks if they are literally the same value (5 === "5" is false)
+
+The in operator checks if something is in a object
+
+The instanceof operator checks if something is a instance of something
+
+Default parameters
+function greet(name = "Guest") {
+    return `${name}`
+}
+
+The this keyword is the current instance of the object
+
+-->
