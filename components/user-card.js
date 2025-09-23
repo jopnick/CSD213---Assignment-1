@@ -26,7 +26,7 @@
         }
       `;
       render() {
-        return typeof(this.user) !== 'undefined'
+        return typeof(this.user) !== 'undefined' && typeof(this.user) != 'null'
         ? html`
             <div class="card">
                 <div class="header">
@@ -34,7 +34,7 @@
                 </div>
                 <div class="body">
                     <p>ID: <!-- user Id goes here should go here!--></p>
-                    <p class="label">Email: <!-- user email should go here!--></p>
+                    <p class="label">Email: ${ this.user?["email"]} <!-- user email should go here!--></p>
                     <slot></slot>
                 </div>
             </div>

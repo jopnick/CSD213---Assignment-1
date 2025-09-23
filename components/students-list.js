@@ -22,6 +22,31 @@ export class StudentList extends LitElement {
             <div>
                 <div>
                     <!-- Create a user-card for each user in the this.students list here! -->
+                    export class StudentList extends LitElement {
+                    constructor() {
+                        super();
+                        this.list = [
+                        { id: 1, name: "Chris", gpa: 2.9, major: "English" },
+                        { id: 2, name: "Brent", gpa: 3.5, major: "Math" },
+                        { id: 3, name: "Alex", gpa: 3.8, major: "Science"} 
+                        ];
+                    }
+                }
+                 render() {
+            return html`
+                <div>
+                    ${this.list.map(
+                    (student) => html`
+                        <user-card .student=${student}></user-card>
+                    `
+                    )}
+                </div>
+                `;
+            }
+            
+
+customElements.define('student-list', StudentList);
+
                     <!-- Bonus points if you can figure out how to add each users GPA and Major -->
                 </div>
                 <div >
